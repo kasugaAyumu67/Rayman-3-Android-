@@ -5,6 +5,11 @@ version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[lib]
+name = "remaster_havoc"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
 ab_glyph = "0.2.32"
 bytemuck = { version = "1.25.2", features = ["derive"] }
@@ -25,6 +30,9 @@ r3-sim = { version = "1.2.1", path = "../r3-sim" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0"
 toml = "1.2.3"
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "=0.30.13", features = ["android-native-activity"] }
 
 [target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
 ash = "0.38"
