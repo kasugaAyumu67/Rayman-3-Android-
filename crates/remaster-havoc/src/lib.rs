@@ -23,6 +23,7 @@ mod rework_mesh;
 mod save;
 mod settings;
 mod text;
+mod touch;
 mod ui;
 mod updater;
 mod viewer;
@@ -87,6 +88,9 @@ struct App {
     mouse_locked: bool,
     /// Cross-platform controller / gamepad manager (`gilrs`).
     gamepad: gamepad::GamepadManager,
+    /// Controles táctiles (Android): cada dedo se convierte en entrada de mando.
+    touch: touch::TouchState,
+    touch_icons: Option<touch::Icons>,
     /// Timestamp of last gamepad poll for menu/nav repeat timing.
     last_pad_poll: Option<std::time::Instant>,
     /// Active gameplay cheats persisted across stage transitions (Pause → Cheats).
@@ -275,6 +279,8 @@ impl App {
             dev,
             mouse_locked: false,
             gamepad: gamepad::GamepadManager::new(),
+            touch: touch::TouchState::default(),
+            touch_icons: None,
             last_pad_poll: None,
             cheats: r3_sim::Cheats::default(),
             fps: fps::FpsCounter::new(),
@@ -357,6 +363,20 @@ impl App {
         self.last_pad_poll = Some(now_frame);
         let pad = self.gamepad.poll(pad_dt, &self.settings.controller);
         let controller_name = self.gamepad.connected_name().map(str::to_owned);
+        if self.touch_icons.is_none() {
+            self.touch_icons = Some(touch::Icons::load(&r.egui));
+        }
+        let screen = {
+            let sf = r.window.scale_factor() as f32;
+            let s = r.window.inner_size();
+            egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(s.width as f32 / sf, s.height as f32 / sf))
+        };
+        // Los controles táctiles solo existen en partida y sin mando conectado.
+        let touch_on = cfg!(target_os = "android")
+            && controller_name.is_none()
+            && self.view.as_ref().is_some_and(|v| v.gameplay_active());
+        let mut pad = pad;
+        self.touch.frame(screen, touch_on, &mut pad);
 
         let raw_input = r.egui_input.take_egui_input(&r.window);
         let mut actions = Vec::new();
@@ -365,8 +385,8 @@ impl App {
         let mut fps_toggled = false;
         let dlss_available = r.renderer.dlss_available();
         let active_dlss = r.renderer.active_dlss_mode(self.settings.display.effective_modern());
-        let (settings, data, saves, menu, view, fps) =
-            (&mut self.settings, &self.data, &self.saves, &mut self.menu, &mut self.view, &mut self.fps);
+        let (settings, data, saves, menu, view, fps, touch_state, touch_icons) =
+            (&mut self.settings, &self.data, &self.saves, &mut self.menu, &mut self.view, &mut self.fps, &self.touch, &self.touch_icons);
         let mut output = r.egui.run_ui(raw_input, |ui| {
             if ui.input(|i| i.key_pressed(egui::Key::F3) && !i.modifiers.shift) {
                 settings.display.show_fps = !settings.display.show_fps;
@@ -383,6 +403,9 @@ impl App {
             let hide_fps = view.as_ref().is_some_and(|v| v.hide_global_hud());
             if settings.display.show_fps && !hide_fps {
                 fps.draw(ui.ctx(), now_frame, active_dlss);
+            }
+            if let (true, Some(icons)) = (touch_on, touch_icons.as_ref()) {
+                touch_state.draw(ui.painter(), icons, screen);
             }
         });
         if fps_toggled {
@@ -938,6 +961,11 @@ impl ApplicationHandler for App {
                     self.mouse_locked = false;
                 }
             }
+            WindowEvent::Touch(t) => {
+                let sf = r.window.scale_factor() as f32;
+                let pos = egui::Pos2::new(t.location.x as f32 / sf, t.location.y as f32 / sf);
+                self.touch.on_touch(t.id, t.phase, pos);
+            }
             WindowEvent::RedrawRequested => self.redraw(event_loop),
             _ => {
                 if response.repaint {
@@ -1128,6 +1156,12 @@ pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
         std::env::set_var("HOME", &internal);
         std::env::set_var("XDG_CONFIG_HOME", internal.join("config"));
         std::env::set_var("XDG_DATA_HOME", internal.join("data"));
+    }
+    // SetupActivity deja aquí la carpeta de librerías nativas (donde está ffmpeg).
+    if let Some(internal) = app.internal_data_path() {
+        if let Ok(dir) = std::fs::read_to_string(internal.join("tools_dir.txt")) {
+            std::env::set_var("R3_TOOLS_DIR", dir.trim());
+        }
     }
     if let Some(external) = app.external_data_path() {
         // The player copies their PC `Gamedatabin` folder into `<external>/Rayman3/`.

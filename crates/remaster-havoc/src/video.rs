@@ -93,6 +93,14 @@ pub fn managed_ffmpeg_dir() -> Option<PathBuf> {
 /// Resolves `ffmpeg` / `ffprobe` across bundled/managed folders, common Windows/macOS/Linux
 /// installation directories, and system `PATH`.
 pub fn resolve_tool_path(name: &str) -> PathBuf {
+    // Android: ffmpeg/ffprobe viajan en jniLibs como libffmpeg.so / libffprobe.so
+    // y R3_TOOLS_DIR apunta a la carpeta nativa de la app (ahí sí se puede ejecutar).
+    if let Some(dir) = std::env::var_os("R3_TOOLS_DIR") {
+        let candidate = PathBuf::from(dir).join(format!("lib{name}.so"));
+        if candidate.is_file() {
+            return candidate;
+        }
+    }
     let exe_name = if cfg!(target_os = "windows") {
         format!("{name}.exe")
     } else {

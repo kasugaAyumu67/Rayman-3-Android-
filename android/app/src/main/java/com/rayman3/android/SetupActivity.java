@@ -20,6 +20,7 @@ public class SetupActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        writeToolsDir();
         if (GameData.isReady(this)) {
             startGame();
             return;
@@ -44,6 +45,15 @@ public class SetupActivity extends Activity {
         root.addView(pick);
 
         setContentView(root);
+    }
+
+    /** Guarda la carpeta nativa de la app para que el motor encuentre ffmpeg/ffprobe. */
+    private void writeToolsDir() {
+        try (java.io.FileWriter w = new java.io.FileWriter(new java.io.File(getFilesDir(), "tools_dir.txt"))) {
+            w.write(getApplicationInfo().nativeLibraryDir);
+        } catch (java.io.IOException e) {
+            // Sin ffmpeg las cinemáticas se omiten; el juego sigue funcionando.
+        }
     }
 
     private void openPicker() {

@@ -747,7 +747,7 @@ impl Default for Display {
             dynamic_lights: true,
             light_shadows: LightShadows::default(),
             character_ai: true,
-            show_fps: true,
+            show_fps: !cfg!(target_os = "android"),
             dlss: DlssMode::default(),
             fov_deg: 65.0,
             fps_cap: FpsCap::default(),

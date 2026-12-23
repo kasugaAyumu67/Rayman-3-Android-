@@ -727,6 +727,11 @@ impl LevelView {
         self.paused
     }
 
+    /// True while gameplay is on screen: level ready, no pause menu, no Photo Mode, no video.
+    pub fn gameplay_active(&self) -> bool {
+        matches!(self.state, State::Ready(_)) && !self.paused && !self.photo.active && self.active_video.is_none()
+    }
+
     /// Raw mouse motion, in counts.
     pub fn mouse_motion(&mut self, dx: f32, dy: f32, mouse: MouseSettings) {
         if self.photo.active || self.paused || self.sk8_skip_prompt || self.active_video.is_some() {
@@ -2153,11 +2158,14 @@ impl LevelView {
             } else {
                 "WASD move · Alt sneak · Space jump · Click shoot · RMB strafe · C crouch · G grimace · MClick look · F1 graphics · F2 photo · F5/F9 quicksave · Esc pause"
             };
+            // En Android no hay teclado: la barra de atajos se oculta.
+            if !cfg!(target_os = "android") {
             let hint = painter.layout_no_wrap(hint.to_owned(), body(13.0), LILAC.gamma_multiply(0.85));
             let at = screen.left_bottom() + egui::vec2(pad_margin + 10.0, -pad_margin - 6.0 - hint.size().y);
             let rect = egui::Rect::from_min_size(at, hint.size()).expand2(egui::vec2(10.0, 5.0));
             painter.rect_filled(rect, 8.0, NIGHT.gamma_multiply(0.55));
             painter.galley(at, hint, MIST);
+            }
         }
         self.draw_graphics_toast(&painter, screen);
         self.draw_quicksave_toast(&painter, screen);
