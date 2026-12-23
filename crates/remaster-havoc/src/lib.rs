@@ -1133,7 +1133,13 @@ pub fn android_main(app: winit::platform::android::activity::AndroidApp) {
         // The player copies their PC `Gamedatabin` folder into `<external>/Rayman3/`.
         std::env::set_var("R3_DATA", external.join("Rayman3"));
     }
-    logging::init();
+    // Logs go to logcat (`adb logcat -s RaymanHavoc`), no root or run-as needed.
+    android_logger::init_once(
+        android_logger::Config::default()
+            .with_max_level(log::LevelFilter::Info)
+            .with_tag("RaymanHavoc"),
+    );
+    std::panic::set_hook(Box::new(|info| log::error!("panic: {info}")));
     log::info!("android_main: R3_DATA={:?}", std::env::var_os("R3_DATA"));
 
     let event_loop = match EventLoop::builder().with_android_app(app).build() {
