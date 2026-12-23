@@ -232,7 +232,8 @@ impl Updater {
 
     /// Starts a non-blocking background version check against GitHub.
     pub fn start_check(&mut self, manual: bool) {
-        if self.is_busy() {
+        // Android se actualiza desde el APK de GitHub Actions, no desde el propio juego.
+        if cfg!(target_os = "android") || self.is_busy() {
             return;
         }
         self.manual_request = manual;
