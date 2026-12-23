@@ -1,0 +1,147 @@
+# How windy each level is. `strength` and `turbulence` both go from 0 to 1.
+#
+#   strength    how hard the wind blows. 0 is no wind at all (indoors, caves,
+#               machines), 0.3 a breeze, 0.6 steady wind over open heath, 0.85 a
+#               storm on a summit. It moves plants (see materials.toml) and sets
+#               how strong the gusts are.
+#   turbulence  how varied the wind is. Low: steady, in one direction. High:
+#               it swirls: the main direction wanders further, gusts come more
+#               often from changing directions, with eddies between.
+#
+# The values follow what each level is: the game's chapters (Clearleaf Forest,
+# the Bog of Murk, the Land of the Livid Dead, the Desert of the Knaaren, the
+# Summit Beyond the Clouds, Hoodlum Headquarters, the Tower of the Leptys)
+# and whether the level is outdoors, in a cave or in a building.
+#
+# Add or replace entries in rework/wind.toml; the same level name replaces.
+# `[default]` there sets the value for levels without an entry.
+
+[default]
+strength = 0.3
+turbulence = 0.5
+
+# Indoors: the Fairy Council's chambers, the menu rooms and the temple halls. No wind.
+[[level]]
+levels = ["intro_17", "intro_20", "menu_00", "menu_10", "menu_20", "menu_30", "flash_20", "staff", "endgame", "bonustxt"]
+strength = 0.0
+turbulence = 0.0
+
+# Clearleaf Forest by night, and the map of it: a light breeze under the trees.
+[[level]]
+levels = ["intro_10", "menumap"]
+strength = 0.22
+turbulence = 0.45
+
+# Clearleaf Forest: the trees break the wind up, so it is gentle and swirling.
+[[level]]
+levels = ["intro_15", "wood_10", "wood_19"]
+strength = 0.28
+turbulence = 0.6
+
+# Clearleaf Forest, the wide stretches: a little more open.
+[[level]]
+levels = ["wood_11", "wood_50"]
+strength = 0.35
+turbulence = 0.5
+
+# The Bog of Murk: heavy, damp air that hardly moves; swamp_60 and the big bayou levels have the most.
+[[level]]
+levels = ["swamp_60", "swamp_81", "swamp_82", "swamp_83"]
+strength = 0.17
+turbulence = 0.4
+
+# The Bog of Murk, closed-in arenas and passages.
+[[level]]
+levels = ["swamp_50", "swamp_51", "raz_map"]
+strength = 0.08
+turbulence = 0.3
+
+# The Land of the Livid Dead: open heath and moor, steady strong wind with gusts rolling over the heather.
+[[level]]
+levels = ["moor_00", "moor_19", "moor_60"]
+strength = 0.66
+turbulence = 0.5
+
+# The moor's smaller valley.
+[[level]]
+levels = ["moor_30"]
+strength = 0.55
+turbulence = 0.55
+
+# The Desert of the Knaaren: dry, open desert wind...
+[[level]]
+levels = ["knaar_10"]
+strength = 0.62
+turbulence = 0.6
+
+# ...and the grottos and caves under it: still air, only the odd draught.
+[[level]]
+levels = ["knaar_20", "knaar_30", "knaar_45", "knaar_60", "knaar_69"]
+strength = 0.04
+turbulence = 0.3
+
+# A canyon of the Knaaren with chains hanging in it: draughts that swirl.
+[[level]]
+levels = ["knaar_70"]
+strength = 0.18
+turbulence = 0.7
+
+# The Summit Beyond the Clouds: storm wind on the peaks, rough and gusty.
+[[level]]
+levels = ["mount_50", "sentinel"]
+strength = 0.75
+turbulence = 0.6
+
+# The mountain range seen from far above: the strongest, most turbulent wind.
+[[level]]
+levels = ["mount_4x"]
+strength = 0.85
+turbulence = 0.7
+
+# The sea and the ships: strong, steady wind over open water.
+[[level]]
+levels = ["sea_10"]
+strength = 0.8
+turbulence = 0.45
+
+# Hoodlum Headquarters: indoors, machines and ducts. No wind.
+[[level]]
+levels = ["fact_22", "fact_34", "fact_40", "fact_50", "fact_55", "snipe_00", "ship_map"]
+strength = 0.0
+turbulence = 0.0
+
+# The Tower of the Leptys, outside and on the walls: strong wind, swirling around the stonework.
+[[level]]
+levels = ["tower_10", "tower_40"]
+strength = 0.5
+turbulence = 0.6
+
+# Inside the tower: draughts.
+[[level]]
+levels = ["tower_20", "tower_30"]
+strength = 0.12
+turbulence = 0.35
+
+# The Leptys' cold heights: crisp wind.
+[[level]]
+levels = ["lept_15"]
+strength = 0.45
+turbulence = 0.45
+
+# The skating courses (the temple's open galleries): the speed makes the air move.
+[[level]]
+levels = ["sk8_00", "sk8_10", "sk8_20"]
+strength = 0.4
+turbulence = 0.3
+
+# The temple's open halls and the lum sea.
+[[level]]
+levels = ["flash_10", "flash_30", "ballmap"]
+strength = 0.2
+turbulence = 0.4
+
+# Bonus levels and small arenas with plants.
+[[level]]
+levels = ["toudi_00", "ten_map", "crush", "commando"]
+strength = 0.25
+turbulence = 0.4

@@ -1,0 +1,9 @@
+[package]
+name = "r3-data"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+png = "0.18.1"

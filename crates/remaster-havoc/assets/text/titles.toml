@@ -1,0 +1,83 @@
+# Built-in text textures: titles that the game draws as images, generated from
+# the "titles" font instead. Colours follow the originals. Entries in the
+# rework folder's text.toml replace these (see README, "Text textures").
+#
+# The mini-game titles had small pictures worked into their lettering (balloons,
+# a target, a rocket); generated from a font they are plain lettering.
+
+[[texture]]
+path = "bonus/stageclear_ps2.gf"
+text = "STAGE CLEAR"
+color = ["#ffd629", "#f2b300"]
+outline = { color = "#1a0c08", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/congratulation_ps2.gf"
+text = "CONGRATULATIONS!"
+color = ["#ff4a3a", "#d20a0a"]
+outline = { color = "#1a0606", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_ball_map_ps2.gf"
+text = "BALLOONS"
+color = ["#f9b4ea", "#b5329d"]
+outline = { color = "#120a0b", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_commando_ps2.gf"
+text = "COMMANDO"
+color = ["#ffa3a3", "#f06a6a"]
+outline = { color = "#1b0b0d", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_crush_ps2.gf"
+text = "CRUSH"
+color = ["#ffe09a", "#f2a24e"]
+outline = { color = "#220d0d", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_raz_map_ps2.gf"
+text = "RAZOFF CIRCUS"
+color = ["#ff8050", "#e43c1c"]
+outline = { color = "#130a09", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_sentinel_ps2.gf"
+text = "SENTINEL"
+color = ["#f4fbff", "#3aa2e4"]
+outline = { color = "#081311", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_ship_map_ps2.gf"
+text = "SPECIAL INVADERS"
+color = ["#cdf060", "#7cc430"]
+outline = { color = "#140f0a", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_snipemap_ps2.gf"
+text = "MISSILE COMMAND"
+color = ["#ffe8d0", "#f0a08a"]
+outline = { color = "#1e0909", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_ten_map_ps2.gf"
+text = "RACKET JUMP"
+color = ["#ffc42e", "#f06a0c"]
+outline = { color = "#150d05", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }
+
+[[texture]]
+path = "bonus/en_toudy00_ps2.gf"
+text = "2D MADNESS"
+color = ["#f8e48c", "#3456d0"]
+outline = { color = "#150d18", width = 2 }
+shadow = { color = "#00000070", offset = [2, 2] }

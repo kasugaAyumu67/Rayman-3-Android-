@@ -1,0 +1,9 @@
+[package]
+name = "r3-sim"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+r3-data = { path = "../r3-data" }
+glam = "0.34.3"
+log = "0.4.35"

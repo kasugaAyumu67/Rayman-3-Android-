@@ -1,0 +1,1435 @@
+# Modern looks for the game's materials, chosen by the texture on a
+# material's first layer (its path in the texture archives).
+#
+# kind = "water": a physically based water surface instead of the original
+# texture: real reflections, depth (you see into shallow water, deep water
+# turns to the water's colour), waves that follow the original's flow
+# direction, foam at the shore and ripples where something touches it.
+#
+#   clarity   how far you see into the water, in game units (Rayman is
+#             about 2 units tall). Small for murky water.
+#   waves     wave strength, 0 to 1
+#   color     the water's colour; by default the average colour of the
+#             original texture
+#
+# kind = "foliage": plants that move in the wind. The wind is not a wave:
+# it wanders in direction and strength, with calm spells, and gusts roll
+# through the level, plants bend one after another as a gust passes and swing
+# back after it, and leaves rustle harder the more it blows (see wind.rs).
+#
+#   sway      how far the plant bends: 1 is a bush or grass, less for stiff
+#             things (fir trees)
+#   flutter   how much the leaves shake, 0 to 2
+#
+# Add or replace entries in rework/materials.toml (same `texture` replaces).
+# Switch the modern looks off in Options → Display.
+
+# Bégoniax's bayou (swamp_60, swamp_81–83)
+[[material]]
+texture = "maraisbego/mar_eau2.gf"
+kind = "water"
+clarity = 0.90
+waves = 0.35
+
+# ponds and the lake in the moor (moor_00, moor_19, moor_30)
+[[material]]
+texture = "lande/lan_water00.gf"
+kind = "water"
+clarity = 5.0
+waves = 0.5
+
+# moor_60
+[[material]]
+texture = "lande/lan_water60.gf"
+kind = "water"
+clarity = 4.0
+waves = 0.4
+
+# forest rivers (wood_10, commando, intro_15)
+[[material]]
+texture = "wood/wood_water04.gf"
+kind = "water"
+clarity = 3.0
+waves = 0.6
+
+[[material]]
+texture = "wood/wood_water02.gf"
+kind = "water"
+clarity = 3.0
+waves = 0.55
+
+[[material]]
+texture = "wood/wood_water05.gf"
+kind = "water"
+clarity = 3.2
+waves = 0.48
+color = "#2e6d7d"
+
+[[material]]
+texture = "wood/wood_water07.gf"
+kind = "water"
+clarity = 3.2
+waves = 0.48
+color = "#2a6678"
+
+# the river at night (intro_10, menumap)
+[[material]]
+texture = "wood/wood_water05_night.gf"
+kind = "water"
+clarity = 3.2
+waves = 0.45
+color = "#245278"
+
+# Fairy-forest cartoon water pools (intro_15; also interactive patches in intro_10)
+[[material]]
+texture = "sfx/cartoonwater_waterfx.gf"
+kind = "water"
+clarity = 0.22
+waves = 0.50
+color = "#165272"
+
+# Moonlit island lake basin in the Fairy Forest (intro_15)
+[[material]]
+texture = "wood/wood_floor02_night.gf"
+kind = "water"
+clarity = 1.8
+waves = 0.38
+color = "#112f54"
+
+# Fairy Council water (intro_20)
+[[material]]
+texture = "concile/con_water02.gf"
+kind = "water"
+clarity = 4.5
+waves = 0.45
+
+# Bégoniax's bayou (extra water variants; note `mar_eau.gf` is a semi-transparent
+# sky-cloud ceiling texture in swamp_60/81/82/83, NOT horizontal water)
+[[material]]
+texture = "maraisbego/mar_water.gf"
+kind = "water"
+clarity = 2.0
+waves = 0.4
+
+# Land of the Livid Dead / Sea of Lums / Desert / Summit / Bog
+[[material]]
+texture = "lumsea/lum_water.gf"
+kind = "water"
+clarity = 4.0
+waves = 0.5
+
+[[material]]
+texture = "mountain/mo_water.gf"
+kind = "water"
+clarity = 4.5
+waves = 0.45
+
+[[material]]
+texture = "mountain/mo_waterbis.gf"
+kind = "water"
+glacier = true
+clarity = 6.2
+waves = 0.0
+color = "#4ac6ee"
+
+[[material]]
+texture = "mountain/mo_icewater3.gf"
+kind = "water"
+glacier = true
+clarity = 5.6
+waves = 0.0
+color = "#68dcff"
+
+[[material]]
+texture = "mountain/mo_icewatertest1.gf"
+kind = "water"
+glacier = true
+clarity = 6.4
+waves = 0.0
+color = "#54d2ff"
+
+[[material]]
+texture = "templeptz/ptz_eau.gf"
+kind = "water"
+clarity = 3.5
+waves = 0.45
+
+[[material]]
+texture = "templeptz/ptz_eau02.gf"
+kind = "water"
+clarity = 3.5
+waves = 0.45
+
+[[material]]
+texture = "templeptz/ptz_water02.gf"
+kind = "water"
+clarity = 3.5
+waves = 0.45
+
+# Desert of the Knaaren: bubbling opaque toxic green acid
+[[material]]
+texture = "knagrott/kna_water01.gf"
+kind = "water"
+acid = true
+clarity = 0.40
+waves = 0.42
+color = "#22c414"
+
+[[material]]
+texture = "knagrott/kna_waterfx.gf"
+kind = "water"
+acid = true
+clarity = 0.40
+waves = 0.46
+color = "#28dc18"
+
+[[material]]
+texture = "sfx/greenblob_waterfx.gf"
+kind = "water"
+acid = true
+clarity = 0.40
+waves = 0.46
+color = "#2ee420"
+
+# Bégoniax's boiling witch cauldron, splash geyser & thrown potion globs (`Swamp_60`)
+[[material]]
+texture = "sfx/bouillasse.gf"
+kind = "water"
+acid = true
+clarity = 0.36
+waves = 0.52
+color = "#42e81a"
+
+# Hoodlum Headquarters / Factory levels (`fact_22`, `fact_34`, `fact_40`, `fact_50`, `fact_55`):
+# glowing churning molten lava with volcanic crust plates and popping magma bubbles
+[[material]]
+texture = "factory/fac_fusion00.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.45
+color = "#ff3c0c"
+
+[[material]]
+texture = "factory/fac_waterfx.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.45
+color = "#ff3008"
+
+[[material]]
+texture = "factory/fac_blob02.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.48
+color = "#ff380a"
+
+[[material]]
+texture = "factory/fac_red.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.42
+color = "#ff2e08"
+
+[[material]]
+texture = "sfx/redblood_waterfx.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.48
+color = "#ff340a"
+
+# Tower of the Leptys (`Tower_10`, `Tower_20`) molten lava channels & lava falls,
+# plus the Desert of the Knaaren Reflux arena magma (`Knaar_60`)
+[[material]]
+texture = "tower/tow_waterfx.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.48
+color = "#ff320a"
+
+[[material]]
+texture = "tower/tow_lava01.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.45
+color = "#ff340a"
+
+[[material]]
+texture = "tower/tow_waterflow.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.52
+color = "#ff3c0c"
+
+[[material]]
+texture = "knagrott/kna_magma.gf"
+kind = "water"
+lava = true
+clarity = 0.25
+waves = 0.45
+color = "#ff380a"
+
+# Land of the Livid Dead shallow waterfall pools & surface shimmer (moor_00, moor_30)
+[[material]]
+texture = "lande/lan_waterfx.gf"
+kind = "water"
+clarity = 0.80
+waves = 0.58
+color = "#3294c6"
+
+# the tower's pool (tower_30)
+[[material]]
+texture = "tower/tow_water04.gf"
+kind = "water"
+clarity = 3.0
+waves = 0.4
+
+# the forest (wood_*, intro_*, menumap): leaf clumps on trees, bushes and ground plants
+[[material]]
+texture = "wood/wood_veg02.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "wood/wood_veg02_night.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "wood/wood_veg10.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "wood/wood_veg05.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "wood/wood_veg11.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "wood/wood_vegehaut_night.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "wood/wood_blueleaf.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "wood/wood_greenleaf.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "wood/wood_leaf_night.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+[[material]]
+texture = "gc_bonus/wood_greenleaf_cj.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 1.0
+
+# fir trees of the mountains (stiff)
+[[material]]
+texture = "mountain/mo_sapin01.gf"
+kind = "foliage"
+sway = 0.25
+flutter = 0.4
+
+# the bayou
+[[material]]
+texture = "maraisbego/mar_plantegen.gf"
+kind = "foliage"
+sway = 0.7
+flutter = 0.8
+
+[[material]]
+texture = "maraisbego/mar_veg05.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "maraisbego/raz_grass1.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.5
+
+# the moor: heather, bushes and the tall grass sprites
+[[material]]
+texture = "lande/lan_veg01.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "lande/lan_veg03.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "lande/lan_spritegrass5.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+[[material]]
+texture = "lande/lan_spritegrass6.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+# bonus levels
+[[material]]
+texture = "bonus/rm_bushes1.gf"
+kind = "foliage"
+sway = 0.7
+flutter = 0.8
+
+[[material]]
+texture = "bonus/rm_bushes2.gf"
+kind = "foliage"
+sway = 0.7
+flutter = 0.8
+
+[[material]]
+texture = "gc_bonus/astro_plant1.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+# the painted tree crowns of the forest: big cards that sway as a whole
+[[material]]
+texture = "wood/wood_canopee02.gf"
+kind = "foliage"
+sway = 0.35
+flutter = 0.5
+
+[[material]]
+texture = "wood/wood_canopee03_night.gf"
+kind = "foliage"
+sway = 0.35
+flutter = 0.5
+
+[[material]]
+texture = "wood/wood_canopee04.gf"
+kind = "foliage"
+sway = 0.35
+flutter = 0.5
+
+[[material]]
+texture = "gc_bonus/wood_canopee04_fan.gf"
+kind = "foliage"
+sway = 0.35
+flutter = 0.5
+
+# grass and undergrowth far away
+[[material]]
+texture = "wood/wood_grass_background.gf"
+kind = "foliage"
+sway = 0.4
+flutter = 0.2
+
+[[material]]
+texture = "wood/wood_grass_back_night.gf"
+kind = "foliage"
+sway = 0.4
+flutter = 0.2
+
+# grass tufts
+[[material]]
+texture = "wood/wood_veg06.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+# roots and tendrils that hang from above
+[[material]]
+texture = "wood/wood_veg01.gf"
+kind = "foliage"
+sway = 0.5
+flutter = 0.3
+hanging = true
+
+[[material]]
+texture = "wood/wood_veg12.gf"
+kind = "foliage"
+sway = 0.6
+flutter = 0.8
+
+[[material]]
+texture = "wood/wood_littleveg_spritegen.gf"
+kind = "foliage"
+sway = 0.8
+flutter = 0.6
+
+# grass sprites in other levels
+[[material]]
+texture = "maraisbego/mar_grass2a.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+[[material]]
+texture = "lande/lan_spritegrass4.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+[[material]]
+texture = "lande/lan_spritegrass60.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+[[material]]
+texture = "leptys/lep_grass_spritegen.gf"
+kind = "foliage"
+sway = 1.0
+flutter = 0.4
+
+# palms and flowers of the bonus levels
+[[material]]
+texture = "bonus/rm_tree1.gf"
+kind = "foliage"
+sway = 0.3
+flutter = 0.5
+
+[[material]]
+texture = "bonus/rm_tree2.gf"
+kind = "foliage"
+sway = 0.3
+flutter = 0.5
+
+[[material]]
+texture = "maraisbego/mar_tree1.gf"
+kind = "foliage"
+sway = 0.3
+flutter = 0.5
+
+[[material]]
+texture = "bonus/rm_flower1.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+[[material]]
+texture = "bonus/rm_flower3.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+[[material]]
+texture = "bonus/rm_flower4.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+[[material]]
+texture = "bonus/rm_flower5.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+[[material]]
+texture = "sk8/sk8_flower1.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+[[material]]
+texture = "sk8/sk8_flower3.gf"
+kind = "foliage"
+sway = 0.9
+flutter = 0.3
+
+# Cloth: flags, banners, tents and curtains that the wind moves.
+#
+# Fixed points come from the level: what touches other geometry is held (pole,
+# post, rail, ground). `pin = "top"` also holds the highest points, for things
+# that hang from their upper edge. A piece nothing holds stays a still mesh.
+#   stiffness  0..1   low flutters and folds, high is a tarp
+#   hold       0..1   pull back to the authored shape (weight and fabric memory)
+#   wind       0..3   how much the wind moves it (light fabric more)
+#   reach      units  how close to other geometry counts as touching
+
+[[material]]
+texture = 'mountain\mo_3flags.gf'
+kind = 'cloth'
+pin = 'top'
+stiffness = 0.3
+hold = 0.15
+wind = 1.2
+
+[[material]]
+texture = 'lande\mo_flag.gf'
+kind = 'cloth'
+stiffness = 0.3
+hold = 0.2
+wind = 1.2
+
+# Tents: stretched tight, they only breathe in the wind.
+
+[[material]]
+texture = 'wood/wood_tent.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'wood/wood_tent02.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'wood/wood_tent03.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'wood/wood_tent04.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'lande/lan_tente.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'lande/lan_tente01.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'mountain/mo_newtent01.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'mountain/mo_newtent02.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'mountain/mo_tent03.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'mountain/mo_tent_snow1.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+[[material]]
+texture = 'mountain/mo_tent_snow2.gf'
+kind = 'cloth'
+stiffness = 0.9
+hold = 0.45
+wind = 1.2
+
+# Tarps and cloths hung up outdoors.
+
+[[material]]
+texture = 'lande/lan_tissu.gf'
+kind = 'cloth'
+stiffness = 0.7
+hold = 0.3
+wind = 1.0
+
+[[material]]
+texture = 'lande/lan_tisu.gf'
+kind = 'cloth'
+stiffness = 0.7
+hold = 0.3
+wind = 1.0
+
+# Curtains hang from their rail.
+
+[[material]]
+texture = 'maraisbego/mar_curtain1.gf'
+kind = 'cloth'
+pin = 'top'
+stiffness = 0.4
+hold = 0.25
+wind = 1.0
+
+[[material]]
+texture = 'maraisbego/mar_curtain2.gf'
+kind = 'cloth'
+pin = 'top'
+stiffness = 0.4
+hold = 0.25
+wind = 1.0
+
+# Collectible gems / jewels (yellow, red, green across all levels):
+# bespoke high-poly lapidary cuts, ultra-clear glass transparency, high-IOR
+# 5-band screen-space refraction & chromatic dispersion, rich Beer-Lambert bevel
+# depth, crisp Fresnel clear-coat reflection, and pinpoint diamond fire.
+
+[[material]]
+texture = 'sfx/gold_txy_reflect.gf'
+kind = 'crystal'
+ior = 1.84
+transparency = 0.92
+dispersion = 0.78
+specular = 1.65
+
+[[material]]
+texture = 'sfx/gold_txy_reflect02.gf'
+kind = 'crystal'
+ior = 1.88
+transparency = 0.90
+dispersion = 0.84
+specular = 1.75
+
+[[material]]
+texture = 'sfx/gold_txy_reflect03.gf'
+kind = 'crystal'
+ior = 1.82
+transparency = 0.91
+dispersion = 0.80
+specular = 1.70
+
+# Stained-glass & architectural church windows:
+# smooth vertex normals, texture-derived leaded-glass bevels, optical refraction
+# of the scene behind, backlit stained-glass transmission (preserving matte lead
+# cames), and symmetric glare-free Fresnel sheen.
+# Only pure glass / stained-glass pane textures belong here (opaque framed wall
+# windows stay on the standard diffuse shader so wooden/stone frames stay matte).
+
+[[material]]
+texture = 'concile/con_glass1.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.76
+bump = 0.50
+specular = 1.15
+scale = 2.0
+
+[[material]]
+texture = 'concile/con_vitrail04.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'concile/con_fairylumdrad.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.64
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'maraisbego/mar_glass1.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.74
+bump = 0.50
+specular = 1.10
+scale = 2.0
+
+[[material]]
+texture = 'maraisbego/mar_glass2.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.74
+bump = 0.50
+specular = 1.10
+scale = 2.0
+
+[[material]]
+texture = 'maraisbego/raz_glass1.gf'
+kind = 'glass'
+ior = 1.53
+transparency = 0.74
+bump = 0.52
+specular = 1.15
+scale = 2.0
+
+[[material]]
+texture = 'maraisbego/raz_vitrail01.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.64
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'maraisbego/raz_vitrail01_reflect2.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'wood/wood_vitrail.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptzbio_vitrail01.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptz_vitrail01.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptz_vitrail04.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptz_vitrail05.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptz_vitrail06.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptz_vitrail07.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptzblue_vitrail02.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+[[material]]
+texture = 'templeptz/ptzblue_vitrail03.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.66
+bump = 0.56
+specular = 1.10
+scale = 2.1
+
+# Globox 3D bouncy plum-juice bubbles (`globox.state41` / `state57`): iridescent
+# oil-film soap-bubble glass with curved chromatic dispersion
+[[material]]
+texture = 'sfx/pink_txy_reflect.gf'
+kind = 'bubble'
+ior = 1.38
+iridescence = 1.45
+dispersion = 0.78
+specular = 1.75
+
+# Hoodsorcerer protective magic dome (`ALW_mSphereSorcier_I1` / `sfx/shockwave.gf`):
+# refractive iridescent rainbow arcane barrier with chromatic dispersion
+[[material]]
+texture = 'sfx/shockwave.gf'
+kind = 'bubble'
+ior = 1.36
+iridescence = 1.65
+dispersion = 0.88
+specular = 1.85
+arcane = true
+
+# Reflux concentric arcane rune shields (`Tower_40` `charact/shield.gf`,
+# `lept_15` `charact/shield_l15.gf`, `Knaar_*` `sfx/shlid.gf`) and Reflux 1's
+# golden barrier curtain (`Knaar_60` `knagrott/kna_bouclier.gf`):
+# multi-color glowing refractive hexagonal magic walls with distinct colors per ring
+[[material]]
+texture = 'charact/shield.gf'
+kind = 'rune_shield'
+
+[[material]]
+texture = 'charact/shield_l15.gf'
+kind = 'rune_shield'
+
+[[material]]
+texture = 'sfx/shlid.gf'
+kind = 'rune_shield'
+
+[[material]]
+texture = 'knagrott/kna_bouclier.gf'
+kind = 'rune_shield'
+arcane = true
+
+# Teensie Highway / Fairy Council golden crowns (`LAU_mKey` / `sfx/gold02_txy_reflect.gf`)
+# and Gumsi's royal crown (`charact/gum_crown.gf`): gleaming reflective 24k metallic gold
+[[material]]
+texture = 'sfx/gold02_txy_reflect.gf'
+kind = 'gold'
+color = '#ffd646'
+polish = 0.90
+specular = 1.75
+
+[[material]]
+texture = 'charact/gum_crown.gf'
+kind = 'gold'
+color = '#f8ca42'
+polish = 0.82
+specular = 1.55
+
+# Desert of the Knaaren hanging cave cobwebs (`Knaar_30`, `Knaar_69`): replaces
+# legacy broken multiply sheet with procedural backlit silk cobwebs
+[[material]]
+texture = 'knagrott/kna_spider_mul_effect.gf'
+kind = 'cobweb'
+density = 1.0
+sway = 1.0
+
+# Hoodlum Headquarters industrial glass tubes (`fact_55`, `snipe_00`) & glass lamps:
+# thick curved refraction with blown-glass waves, trapped air bubbles, scratches & grime
+[[material]]
+texture = 'factory/fac_tube.gf'
+kind = 'glass'
+ior = 1.54
+transparency = 0.78
+bump = 0.65
+specular = 1.70
+scale = 3.2
+imperfections = 1.0
+
+[[material]]
+texture = 'factory/fac_oillamp.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.68
+bump = 0.45
+specular = 1.45
+scale = 2.6
+imperfections = 0.75
+
+[[material]]
+texture = 'factory/fac_lantern1.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.66
+bump = 0.45
+specular = 1.40
+scale = 2.6
+imperfections = 0.70
+
+[[material]]
+texture = 'maraisbego/raz_glass1.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.72
+bump = 0.48
+specular = 1.35
+scale = 2.4
+imperfections = 0.45
+
+[[material]]
+texture = 'templeptz/ptz_glasses.gf'
+kind = 'glass'
+ior = 1.52
+transparency = 0.72
+bump = 0.45
+specular = 1.35
+scale = 2.4
+imperfections = 0.40
+
+# Half-Life: Alyx–style sloshing liquid-in-glass vessels:
+# Hoodboomer bottles (`charact/cagbomb_bottle.gf`), potion flasks (`charact/cagoufiole.gf`),
+# and Bégoniax's shelf potion bottles (`mar_glass2.gf`).
+# Note: `sfx/fiol.gf` is a 2D additive fiery trail sprite (`op=1`), NOT a 3D bottle!
+[[material]]
+texture = 'charact/cagbomb_bottle.gf'
+kind = 'liquid_glass'
+color = '#b638ff'
+foam_color = '#ffd6ff'
+fill = 0.64
+ior = 1.52
+wobble = 1.45
+
+[[material]]
+texture = 'charact/cagoufiole.gf'
+kind = 'liquid_glass'
+color = '#b248ff'
+foam_color = '#f0ccff'
+fill = 0.66
+ior = 1.50
+wobble = 1.25
+
+[[material]]
+texture = 'maraisbego/mar_glass2.gf'
+kind = 'liquid_glass'
+color = '#88ff28'
+foam_color = '#e4ffb8'
+fill = 0.68
+ior = 1.52
+wobble = 0.90
+
+# Phase 5: 3D Instanced Shell Grass, Moss & Plush Velvet Carpets
+[[material]]
+texture = 'wood/wood_moss.gf'
+kind = 'shell'
+height = 0.40
+density = 22.0
+taper = 1.20
+sway = 0.34
+color = '#b8e868'
+
+[[material]]
+texture = 'wood/wood_moss_night.gf'
+kind = 'shell'
+height = 0.38
+density = 22.0
+taper = 1.20
+sway = 0.30
+color = '#6ec898'
+
+[[material]]
+texture = 'wood/wood_ground.gf'
+kind = 'shell'
+height = 0.32
+density = 24.0
+taper = 1.35
+sway = 0.28
+color = '#b0dc6a'
+
+[[material]]
+texture = 'lande/lan_moss04.gf'
+kind = 'shell'
+height = 0.42
+density = 22.0
+taper = 1.18
+sway = 0.38
+color = '#98e058'
+
+[[material]]
+texture = 'lande/lan_moss05.gf'
+kind = 'shell'
+height = 0.40
+density = 24.0
+taper = 1.22
+sway = 0.36
+color = '#9ce460'
+
+[[material]]
+texture = 'lande/lan_moss30.gf'
+kind = 'shell'
+height = 0.40
+density = 22.0
+taper = 1.22
+sway = 0.36
+color = '#98dc5e'
+
+# Land of the Livid Dead mossy cobblestones (`moor_60`, `moor_00`, `moor_30`):
+# short fuzzy cushion moss strictly in the green moss crevices between rough stones
+[[material]]
+texture = 'lande/lan_road30.gf'
+kind = 'shell'
+height = 0.24
+density = 30.0
+taper = 1.32
+sway = 0.10
+color = '#98d856'
+
+[[material]]
+texture = 'maraisbego/mar_moss.gf'
+kind = 'shell'
+height = 0.34
+density = 26.0
+taper = 1.28
+sway = 0.26
+color = '#8ec852'
+
+[[material]]
+texture = 'maraisbego/mar_moss2.gf'
+kind = 'shell'
+height = 0.34
+density = 26.0
+taper = 1.28
+sway = 0.26
+color = '#86c24c'
+
+[[material]]
+texture = 'bonus/mar_moss_yb_ps2.gf'
+kind = 'shell'
+height = 0.34
+density = 26.0
+taper = 1.28
+sway = 0.26
+color = '#8ec852'
+
+[[material]]
+texture = 'maraisbego/raz_carpet1.gf'
+kind = 'shell'
+height = 0.08
+density = 88.0
+taper = 1.10
+sway = 0.0
+velvet = true
+color = '#f0a8a0'
+
+[[material]]
+texture = 'maraisbego/mar_carpet02.gf'
+kind = 'shell'
+height = 0.08
+density = 88.0
+taper = 1.10
+sway = 0.0
+velvet = true
+color = '#e8c498'
+
+# Phase 5: Deformable Sparkling Alpine Snow & Glacial Ice
+[[material]]
+texture = 'mountain/mo_snow.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.48
+color = '#90c8ff'
+wetness = 0.14
+deform = 1.0
+sparkle = 0.95
+
+[[material]]
+texture = 'mountain/mo_mtsnow1.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.45
+color = '#90c8ff'
+wetness = 0.14
+deform = 1.0
+sparkle = 0.92
+
+[[material]]
+texture = 'mountain/mo_snoway1.gf'
+kind = 'surface'
+pom = 0.020
+sss = 0.46
+color = '#90c8ff'
+wetness = 0.16
+deform = 1.0
+sparkle = 0.95
+
+[[material]]
+texture = 'mountain/mo_band_snow1.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.42
+color = '#90c8ff'
+wetness = 0.14
+deform = 0.90
+sparkle = 0.85
+
+[[material]]
+texture = 'mountain/mo_band_snow2.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.42
+color = '#90c8ff'
+wetness = 0.14
+deform = 0.90
+sparkle = 0.85
+
+[[material]]
+texture = 'mountain/mo_band_snow3.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.42
+color = '#90c8ff'
+wetness = 0.14
+deform = 0.90
+sparkle = 0.85
+
+[[material]]
+texture = 'mountain/mo_snowstone02.gf'
+kind = 'surface'
+pom = 0.030
+sss = 0.28
+color = '#90c8ff'
+wetness = 0.18
+deform = 0.65
+sparkle = 0.70
+
+[[material]]
+texture = 'mountain/mo_snowstone02_deco.gf'
+kind = 'surface'
+pom = 0.032
+sss = 0.26
+color = '#90c8ff'
+wetness = 0.18
+deform = 0.60
+sparkle = 0.68
+
+[[material]]
+texture = 'mountain/mo_snowstone04.gf'
+kind = 'surface'
+pom = 0.030
+sss = 0.28
+color = '#90c8ff'
+wetness = 0.18
+deform = 0.65
+sparkle = 0.70
+
+[[material]]
+texture = 'sfx/terresnow.gf'
+kind = 'surface'
+pom = 0.018
+sss = 0.45
+color = '#90c8ff'
+wetness = 0.14
+deform = 1.0
+sparkle = 0.90
+
+[[material]]
+texture = 'bonus/mo_snowstone_yb_ps2.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.28
+color = '#90c8ff'
+wetness = 0.16
+deform = 0.65
+sparkle = 0.68
+
+[[material]]
+texture = 'mountain/mo_ice03.gf'
+kind = 'surface'
+pom = 0.024
+sss = 0.55
+color = '#78dcff'
+wetness = 0.70
+deform = 0.0
+sparkle = 0.65
+
+[[material]]
+texture = 'mountain/mo_ice05.gf'
+kind = 'surface'
+pom = 0.024
+sss = 0.55
+color = '#78dcff'
+wetness = 0.70
+deform = 0.0
+sparkle = 0.65
+
+[[material]]
+texture = 'mountain/mo_ice07.gf'
+kind = 'surface'
+pom = 0.024
+sss = 0.55
+color = '#78dcff'
+wetness = 0.70
+deform = 0.0
+sparkle = 0.65
+
+[[material]]
+texture = 'leptys/lep_glace02.gf'
+kind = 'surface'
+pom = 0.024
+sss = 0.55
+color = '#80d8ff'
+wetness = 0.72
+deform = 0.0
+sparkle = 0.68
+
+# Phase 5: Sand & Swamp Mud (relief & wetness only — terrain deformation kept snow-only)
+[[material]]
+texture = 'maraisbego/raz_sand.gf'
+kind = 'surface'
+pom = 0.022
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.12
+
+[[material]]
+texture = 'maraisbego/mar_mud2.gf'
+kind = 'surface'
+pom = 0.026
+sss = 0.0
+wetness = 0.55
+deform = 0.0
+sparkle = 0.0
+
+[[material]]
+texture = 'bonus/mar_mud2_yb_ps2.gf'
+kind = 'surface'
+pom = 0.026
+sss = 0.0
+wetness = 0.55
+deform = 0.0
+sparkle = 0.0
+
+[[material]]
+texture = 'templeptz/ptz_sand2.gf'
+kind = 'surface'
+pom = 0.022
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.10
+
+[[material]]
+texture = 'knagrott/dead_sol01.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/dead_sol02.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/dead_sol_04.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/dead_sol_05.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground01.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground02.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground03.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground04.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground06.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08
+
+[[material]]
+texture = 'knagrott/kna_ground07.gf'
+kind = 'surface'
+pom = 0.028
+sss = 0.0
+wetness = 0.06
+deform = 0.0
+sparkle = 0.08

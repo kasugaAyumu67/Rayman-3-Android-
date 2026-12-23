@@ -1,0 +1,33 @@
+[package]
+name = "remaster-havoc"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ab_glyph = "0.2.32"
+bytemuck = { version = "1.25.2", features = ["derive"] }
+cpal = "0.18.2"
+dirs = "7.0.0"
+egui = "0.38.0"
+egui-wgpu = "0.38.0"
+egui-winit = "0.38.0"
+env_logger = "0.11.12"
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+gilrs = "0.11.2"
+glam = { version = "0.34.3", features = ["bytemuck"] }
+log = "0.4.35"
+png = "0.18.1"
+pollster = "1.0.3"
+r3-data = { version = "1.2.1", path = "../r3-data" }
+r3-sim = { version = "1.2.1", path = "../r3-sim" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.2.3"
+
+[target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
+ash = "0.38"
+
+[dev-dependencies]
+naga = { version = "30.0.2", features = ["wgsl-in", "spv-out", "hlsl-out", "msl-out"] }

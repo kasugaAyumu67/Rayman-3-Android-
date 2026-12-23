@@ -1,0 +1,35 @@
+Remaster Havoc — Legal & Third-Party Licenses
+=============================================
+
+Disclaimer
+----------
+Rayman and Rayman 3: Hoodlum Havoc are trademarks of Ubisoft Entertainment.
+Remaster Havoc is an independent community project and is not affiliated with,
+endorsed by, or sponsored by Ubisoft Entertainment.
+
+No original Rayman 3 game files, textures, audio, models, scripts, or videos
+are distributed with Remaster Havoc. A legally owned, pre-installed PC copy of
+Rayman 3: Hoodlum Havoc is strictly required.
+
+
+Bundled Fonts (SIL Open Font License 1.1)
+-----------------------------------------
+Remaster Havoc embeds the following open-source fonts for menus, HUD, and
+generated title text:
+
+1. Inter (Regular & SemiBold)
+   Copyright (c) 2020 The Inter Project Authors
+   Licensed under the SIL Open Font License, Version 1.1.
+   Full license text: crates/remaster-havoc/assets/fonts/OFL-Inter.txt
+
+2. Lilita One
+   Copyright (c) 2011 Juan Montoreano (http://www.juanmontoreano.com)
+   Licensed under the SIL Open Font License, Version 1.1.
+   Full license text: crates/remaster-havoc/assets/fonts/OFL-LilitaOne.txt
+
+
+Open-Source Rust Dependencies
+-----------------------------
+Remaster Havoc is built using open-source Rust crates (including wgpu, egui,
+winit, cpal, gilrs, glam, ab_glyph, png, flate2, serde, serde_json, and toml),
+each licensed under their respective MIT / Apache-2.0 / Zlib licenses.
