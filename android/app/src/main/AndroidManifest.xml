@@ -6,24 +6,30 @@
 
     <application
         android:label="Rayman 3"
-        android:hasCode="false"
         android:allowBackup="false"
         android:extractNativeLibs="true"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
         android:resizeableActivity="true"
         android:maxAspectRatio="4.0">
 
+        <!-- Importa los datos del jugador y después abre el juego. -->
         <activity
-            android:name="android.app.NativeActivity"
+            android:name=".SetupActivity"
             android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape"
-            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density">
-            <meta-data android:name="android.app.lib_name" android:value="remaster_havoc" />
+            android:screenOrientation="sensorLandscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <activity
+            android:name="android.app.NativeActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density">
+            <meta-data android:name="android.app.lib_name" android:value="remaster_havoc" />
         </activity>
     </application>
 </manifest>

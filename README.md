@@ -5,12 +5,13 @@ Port Android de *Rayman 3: Hoodlum Havoc* (PC), basado en el motor Rust **Remast
 ## Estado
 
 - [x] Motor base importado (`crates/`), `cargo check --workspace --all-targets` pasa en host Linux.
-- [ ] Entrada Android (`android_main`, winit/android-activity) y ciclo de vida.
-- [ ] Importador de la copia del jugador (zip de `Gamedatabin`), sin datos del juego en el repo.
+- [x] Entrada Android (`android_main`, winit/android-activity) y APK en CI (NativeActivity).
+- [x] Importador de la copia del jugador: pantalla inicial que elige el .zip y lo descomprime (con guardia zip-slip).
+- [ ] Probar el APK en un teléfono (todavía no verificado en dispositivo).
 - [ ] Ultrawide sin estirar (aspect fit con barras, HUD escalado).
 - [ ] Touch editable (tamaño, opacidad, posición) y menús táctiles con el dedo.
 - [ ] Mandos (gamepad por eventos de Android), ocultar touch con mando, remapeo.
-- [ ] Workflow de GitHub Actions: `cargo ndk` + APK.
+- [x] Workflow de GitHub Actions: `cargo ndk` + APK (`android.yml`).
 
 ## Notas técnicas
 
